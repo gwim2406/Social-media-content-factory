@@ -218,6 +218,8 @@
     .tag.approved-tag { color: #9ee8bf; border-color: #276345; }
     .item-detail { margin-top: 9px; color: #bdc9d8; font-size: 12px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
     .item-detail strong { color: #e8eef6; }
+    .copy-script-row { display: flex; justify-content: flex-end; margin-top: 10px; }
+    button.copy-script { padding: 6px 10px; font-size: 11px; }
     details { margin-top: 9px; color: var(--muted); font-size: 11px; }
     details summary { cursor: pointer; }
     pre.script-text { margin: 10px 0 0; max-height: 470px; overflow: auto; color: #d6e0ed; font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -522,14 +524,16 @@
       </article>`;
     }
 
-    function renderScript(item, approvedRanks, selectable) {
+    function renderScript(item, approvedRanks, selectable, copyable = false) {
       const rank = Number(item.rank);
       const approved = approvedRanks.has(rank);
       const check = selectable ? `<input type="checkbox" class="selection" data-kind="script" value="${rank}" aria-label="Select script ${rank}">` : "";
+      const copyButton = copyable ? `<div class="copy-script-row"><button type="button" class="ghost copy-script" data-copy-approved-script>Copy script</button></div>` : "";
       return `<article class="item ${approved ? "approved" : ""}">
         <div class="item-top">${check}<div><div class="item-title">${rank}. ${escapeHTML(item.title || "Untitled script")}</div>
           <div class="item-meta"><span class="tag">Idea ${escapeHTML(item.idea_rank ?? "—")}</span>${approved ? '<span class="tag approved-tag">Approved</span>' : ""}</div>
         </div></div>
+        ${copyButton}
         <details open><summary>Script draft</summary><pre class="script-text">${escapeHTML(item.script || "")}</pre></details>
       </article>`;
     }
@@ -568,7 +572,7 @@
         input.checked = selections.script.has(Number(input.value));
       });
       $("approved-scripts").innerHTML = task.approved_scripts?.length
-        ? task.approved_scripts.map((script) => renderScript(script, approvedScriptRanks, false)).join("")
+        ? task.approved_scripts.map((script) => renderScript(script, approvedScriptRanks, false, true)).join("")
         : '<div class="empty">No scripts approved yet.</div>';
       $("script-count").textContent = `${task.scripts?.length || 0}`;
       $("approved-script-count").textContent = `${task.approved_scripts?.length || 0}`;
@@ -763,6 +767,27 @@
         await refresh();
       } catch (error) {
         showNotice(error.message, true);
+      }
+    });
+
+    document.addEventListener("click", async (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      const button = target?.closest("[data-copy-approved-script]");
+      if (!button) return;
+      const script = button.closest(".item")?.querySelector("pre.script-text")?.textContent;
+      if (!script) {
+        showNotice("No script text to copy.", true);
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(script);
+        button.textContent = "Copied";
+        showNotice("Approved script copied to clipboard.");
+        window.setTimeout(() => {
+          if (button.isConnected) button.textContent = "Copy script";
+        }, 1500);
+      } catch (error) {
+        showNotice(`Could not copy script: ${error.message}`, true);
       }
     });
 

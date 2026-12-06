@@ -113,12 +113,6 @@ that lists each source title and its full URL.
                 timeout=180,
             )
             citations = response.citations[:max_results]
-            if not citations:
-                raise RuntimeError(
-                    "Gemini returned no source links in its response. Confirm "
-                    "Gemini web search is available and retry."
-                )
-
             research_data["results"] = [
                 {
                     "title": citation["title"],
@@ -131,6 +125,11 @@ that lists each source title and its full URL.
                 "status": "success",
                 "response": response.text,
             }
+            if not citations:
+                provider_results["gemini"]["warning"] = (
+                    "Gemini returned no source links. Verify supporting evidence "
+                    "before approving ideas."
+                )
             output["successful_providers"] = ["gemini"]
         except Exception as error:
             provider_results["gemini"] = {

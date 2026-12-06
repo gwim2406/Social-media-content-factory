@@ -362,13 +362,17 @@ class GeminiBrowserTests(unittest.TestCase):
             return self.links[index]
 
     class FakeResponse:
-        def __init__(self, links):
+        def __init__(self, links, text=""):
             self.links = GeminiBrowserTests.FakeLinks(links)
+            self.text = text
 
         def locator(self, selector):
             if selector != "a[href]":
                 raise AssertionError(f"Unexpected locator: {selector}")
             return self.links
+
+        def inner_text(self):
+            return self.text
 
     def test_extracts_unique_http_source_links_from_gemini_response(self):
         response = self.FakeResponse(
@@ -394,6 +398,91 @@ class GeminiBrowserTests(unittest.TestCase):
                 },
             ],
         )
+
+    def test_extracts_plain_text_source_urls_from_gemini_response(self):
+        response = self.FakeResponse(
+            [],
+            text=(
+                "Sources:\n"
+                "1. Example source - https://example.test/article.\n"
+                "2. Another source: https://example.test/another"
+            ),
+        )
+
+        self.assertEqual(
+            extract_citations(response),
+            [
+                {
+                    "title": "Example source",
+                    "url": "https://example.test/article",
+                },
+                {
+                    "title": "Another source",
+                    "url": "https://example.test/another",
+                },
+            ],
+        )
+
+    def test_waits_past_gemini_search_status_for_the_answer(self):
+        class FakeBusyContainer:
+            def get_attribute(self, name):
+                return "false"
+
+        class FakeStatusResponse:
+            def __init__(self):
+                self.texts = iter(
+                    [
+                        "Searching the web",
+                        "A structured research answer",
+                        "A structured research answer",
+                        "A structured research answer",
+                        "A structured research answer",
+                    ]
+                )
+                self.last_text = ""
+
+            def inner_text(self):
+                self.last_text = next(self.texts, self.last_text)
+                return self.last_text
+
+            def locator(self, selector):
+                if selector != "xpath=..":
+                    raise AssertionError(f"Unexpected locator: {selector}")
+                return FakeBusyContainer()
+
+        class FakeResponses:
+            def __init__(self, response):
+                self.last = response
+
+            def count(self):
+                return 1
+
+        class FakeClock:
+            def __init__(self):
+                self.current = 0
+
+            def time(self):
+                self.current += 0.1
+                return self.current
+
+        response = FakeStatusResponse()
+        clock = FakeClock()
+        with (
+            patch(
+                "providers.browser_ai.get_response_locator",
+                return_value=FakeResponses(response),
+            ),
+            patch("providers.browser_ai.time.time", side_effect=clock.time),
+            patch("providers.browser_ai.time.sleep"),
+        ):
+            result = browser_ai.wait_for_response(
+                page=object(),
+                provider="gemini",
+                previous_count=0,
+                timeout=30,
+            )
+
+        self.assertEqual(result, "A structured research answer")
 
     def test_gemini_request_uses_saved_profile_and_closes_browser(self):
         class FakeInput:
@@ -562,9 +651,28 @@ class AgentInstructionTests(unittest.TestCase):
             self.assertEqual(result["scripts"][0]["idea_rank"], 1)
             self.assertTrue((root / "task" / "scripts.json").is_file())
             self.assertTrue((root / "task" / "scripts" / "script_01.md").is_file())
-            prompt = ask_ai_mock.call_args.kwargs["prompt"]
+            prompt = " ".join(ask_ai_mock.call_args.kwargs["prompt"].split())
             self.assertIn("Short-Form Scriptwriter", prompt)
             self.assertIn("Reel Scriptwriting Skill", prompt)
+            self.assertIn("Google Flow Prompt:", prompt)
+            self.assertIn("Character Reference", prompt)
+            self.assertIn("every visible character", prompt)
+            self.assertIn("unique name and fixed visual description", prompt)
+            self.assertIn("exact assigned name", prompt)
+            self.assertIn("repeating their fixed visual descriptions verbatim", prompt)
+            self.assertIn("3D animation or 2D cartoon", prompt)
+            self.assertIn("standalone, paste-ready prompt", prompt)
+            self.assertIn("Make every generated clip 8 seconds or shorter", prompt)
+            self.assertIn("repeat it verbatim in every scene prompt", prompt)
+            self.assertIn("exact spoken narration inside each scene prompt", prompt)
+            self.assertIn("same consistent off-screen narrator", prompt)
+            self.assertIn("character must stay silent", prompt)
+            self.assertIn("readable subtitles", prompt)
+            self.assertIn("match the narrator's words exactly", prompt)
+            self.assertIn("soft instrumental background music", prompt)
+            self.assertIn("no lyrics", prompt)
+            self.assertIn("Do not add a separate title", prompt)
+            self.assertIn("Sources Used, Claims Requiring Verification", prompt)
             self.assertIn("A research lead", prompt)
             self.assertIn('"title": "A sourced automotive story"', prompt)
             self.assertIn('"central_story": "A broad forgotten-car theme."', prompt)
@@ -615,6 +723,30 @@ class AgentInstructionTests(unittest.TestCase):
             )
             self.assertTrue(
                 (Path(output_dir) / "latest_content_research.json").is_file()
+            )
+
+    def test_content_research_keeps_response_when_gemini_has_no_sources(self):
+        response = BrowserAIResponse(
+            text="Idea 1: A useful story\nTitle: A useful story",
+            citations=[],
+        )
+        with tempfile.TemporaryDirectory() as output_dir:
+            researcher = ContentResearcher(output_dir=output_dir)
+            with patch(
+                "agents.content_researcher.ask_ai_with_sources",
+                return_value=response,
+            ):
+                result = researcher.run("Motivation stories")
+
+            self.assertEqual(result["successful_providers"], ["gemini"])
+            self.assertEqual(result["research"]["results"], [])
+            self.assertEqual(
+                result["provider_analyses"]["gemini"]["response"],
+                response.text,
+            )
+            self.assertIn(
+                "no source links",
+                result["provider_analyses"]["gemini"]["warning"],
             )
 
     def test_content_research_saves_and_surfaces_gemini_failure_details(self):

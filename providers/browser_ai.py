@@ -3,6 +3,7 @@
 
 from dataclasses import dataclass
 from pathlib import Path
+import re
 from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError
@@ -48,7 +49,7 @@ def get_response_locator(page, provider):
 
 
 def extract_citations(response):
-    """Return unique external links rendered inside an assistant response."""
+    """Return unique external links rendered or written in an assistant response."""
     links = response.locator("a[href]")
     citations = []
     seen_urls = set()
@@ -62,6 +63,20 @@ def extract_citations(response):
         seen_urls.add(url)
         title = link.inner_text().strip() or link.get_attribute("title") or url
         citations.append({"title": title, "url": url})
+
+    response_text = response.inner_text()
+    for match in re.finditer(r"https?://[^\s<>\[\](){\}\"']+", response_text):
+        url = match.group(0).rstrip(".,;:!?")
+        if url in seen_urls or urlsplit(url).scheme not in {"http", "https"}:
+            continue
+
+        seen_urls.add(url)
+        source_line = next(
+            line for line in response_text.splitlines() if url in line
+        )
+        title = source_line.replace(url, "").strip(" \t-*#:")
+        title = re.sub(r"^\d+[.)]\s*", "", title).strip(" \t-:.")
+        citations.append({"title": title or url, "url": url})
 
     return citations
 
@@ -81,6 +96,15 @@ def wait_for_response(page, provider, previous_count, timeout=180):
             response = locator.last
 
             current_text = response.inner_text().strip()
+
+            if (
+                provider == "gemini"
+                and current_text.casefold().rstrip(". …") == "searching the web"
+            ):
+                stable_checks = 0
+                last_text = current_text
+                time.sleep(2)
+                continue
 
             # Check whether the assistant is still generating.
             busy_container = response.locator("xpath=..")

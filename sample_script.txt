@@ -1,0 +1,94 @@
+Gemini said
+1. Working Title
+
+Redefining Success Beyond the Hustle (Purpose vs. Pressure)
+
+2. Visual Style
+
+3D animation
+
+3. Estimated Duration
+
+45 seconds
+
+4. Opening Hook
+
+"Nobody tells you that chasing everyone else's version of success can leave you completely empty."
+
+5. Scene-by-Scene Script
+
+Scene 1 (0:00 – 0:08)
+
+Narration: "Nobody tells you that chasing everyone else's version of success can leave you completely empty."
+
+On-Screen Text: Chasing someone else's version of success leaves you empty.
+
+Google Flow Prompt:
+
+Stylized 3D animation, vertical 9:16 composition. A tired office worker in his late thirties with tousled dark hair and a loosened navy tie sits at a cluttered wooden desk in a dimly lit home office at night, staring blankly at a glowing laptop screen. Medium close-up shot with a slow, subtle push-in camera movement. Cool blue monitor light illuminates his face against warm, shadowed background bookshelves. Melancholic, reflective mood, soft depth of field, smooth Pixar-inspired stylized 3D rendering, no text or logos.
+
+Scene 2 (0:08 – 0:18)
+
+Narration: "We spend years measuring our worth by packed calendars, late nights, and milestones other people set for us."
+
+On-Screen Text: Packed calendars aren't the same as fulfillment.
+
+Google Flow Prompt:
+
+Stylized 3D animation, vertical 9:16 composition. Continuing with the same thirty-something character in the loosened navy tie from the previous scene, he stands inside a vast, surreal hallway lined with towering stacks of oversized paper calendars and floating glowing notification icons while walking forward endlessly. Wide tracking shot moving backward in front of him as he walks. Cool slate-blue and muted gray lighting with harsh overhead spotlights. Overwhelming, pressured mood, consistent character design and soft 3D stylized textures, no text or numbers on the calendars.
+
+Scene 3 (0:18 – 0:28)
+
+Narration: "Then one quiet morning, you look around and realize how little energy is left for your health, your peace, or the people waiting at the table."
+
+On-Screen Text: How much energy is left for what actually matters?
+
+Google Flow Prompt:
+
+Stylized 3D animation, vertical 9:16 composition. Back in a cozy, sun-drenched kitchen, the same dark-haired man now wears a casual olive sweater, standing still beside a kitchen counter holding a ceramic mug of steaming coffee while looking toward an empty wooden dining table set for breakfast. Medium shot with a gentle lateral pan from the steaming mug toward the sunlit dining chairs. Warm golden morning sunlight streaming through a window, creating soft dust motes and long shadows. Quiet, contemplative mood, consistent stylized 3D character proportions and warm color palette, no text or logos.
+
+Scene 4 (0:28 – 0:38)
+
+Narration: "Real success isn't proving your value to a crowd. It's building a life that actually feels good to live when nobody is watching."
+
+On-Screen Text: Build a life that feels good when nobody is watching.
+
+Google Flow Prompt:
+
+Stylized 3D animation, vertical 9:16 composition. The same dark-haired man in the olive sweater walks peacefully along a tree-lined neighborhood park path in the morning, smiling softly and breathing deeply as golden leaves drift gently down around him. Medium-wide following shot gliding smoothly alongside him at eye level. Soft, diffused golden-hour morning sunlight filtering through autumn trees. Grounded, peaceful, and liberating mood, consistent stylized 3D animation aesthetic and character design, no text or signs.
+
+Scene 5 (0:38 – 0:45)
+
+Narration: "If you stripped away the pressure to impress anyone, what would success look like to you?"
+
+On-Screen Text: Without the pressure to impress, what does success look like to you?
+
+Google Flow Prompt:
+
+Stylized 3D animation, vertical 9:16 composition. The same dark-haired man in the olive sweater sits comfortably on a wooden park bench overlooking a calm pond reflecting the warm morning sky, looking thoughtfully toward the horizon with a relaxed posture. Medium close-up shot with a slow, steady pull-back framing him peacefully within the open park scenery. Warm, balanced daylight with gentle reflections on the water. Calm, open-ended, and inviting mood, consistent stylized 3D character design and soft painterly textures, no text or logos.
+
+6. Ending
+
+The visual settles on the character sitting calmly by the pond in warm morning light while the narration poses an open-ended question ("If you stripped away the pressure to impress anyone, what would success look like to you?"), inviting viewers to share their own definition of success in the comments without using engagement-bait phrasing.
+
+7. Sources Used
+
+Top 15 Most Viral Motivational Talks on Facebook - Thrive Global ([https://community.thriveglobal.com/top-15-most-viral-motivational-talks-on-facebook/](https://community.thriveglobal.com/top-15-most-viral-motivational-talks-on-facebook/))
+
+How to Go Viral on Facebook: 27 Examples (Copy & Use) +FB ([https://entrepreneurshq.com/how-to-go-viral-on-facebook/](https://entrepreneurshq.com/how-to-go-viral-on-facebook/))
+
+100 Facebook Content Ideas and Post Ideas (With Examples) ([https://posteverywhere.ai/blog/100-facebook-content-ideas](https://posteverywhere.ai/blog/100-facebook-content-ideas))
+
+9 Facebook Trends to Watch in 2026 | Sprout Social ([https://sproutsocial.com/insights/facebook-trends/](https://sproutsocial.com/insights/facebook-trends/))
+
+8 Facebook trends every brand should know about in 2026 ([https://socialbee.com/blog/facebook-trends-every-brand-know/](https://socialbee.com/blog/facebook-trends-every-brand-know/))
+
+Top Instagram Reels Trends to Try in 2026 (Updated Weekly) - Later ([https://later.com/blog/instagram-reels-trends/](https://later.com/blog/instagram-reels-trends/))
+
+8. Claims Requiring Verification
+
+Editorial framing note: The spoken narration is framed entirely as a reflective editorial perspective rather than a factual report, and no specific individuals, dates, statistics, or external events are cited in the script.
+
+Platform strategy notes (for production context only, not spoken in the script): The background notes referencing historical viral talks (Jay Shetty, Chimamanda Ngozi Adichie via a 2020 Thrive Global post) and 2026 Meta/Facebook algorithm penalties on explicit engagement bait should be verified against current Meta creator guidelines before finalizing posting copy, as the supplied research snippets were empty.
+
+Note: Please review and approve this script before proceeding to voiceover recording or Google Flow visual generation.

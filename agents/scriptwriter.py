@@ -110,6 +110,37 @@ APPROVED IDEA:
 
 AVAILABLE RESEARCH RESULTS:
 {json.dumps(research_results, indent=2, ensure_ascii=False)}
+
+FINAL OUTPUT RULES:
+First return a concise "Character Reference" listing every visible character
+with a unique name and fixed visual description. Then return sequential scene
+blocks, each formatted as "Scene N (start-end)" followed by "Google Flow
+Prompt:" and one standalone, paste-ready prompt.
+Use each character's exact assigned name to identify them in every scene; do not
+refer to them only as "the man," "the woman," or "the same character." Repeat
+the character's fixed visual description verbatim in each scene prompt where
+they appear. Do not invent a new name or alter a character's appearance between
+scenes. Include only characters present in that scene in its visual action.
+Include the exact spoken narration inside each scene prompt as voiceover audio
+instructions spoken by the same consistent off-screen narrator across all scenes.
+The on-screen character must stay silent: no character dialogue, speaking, mouth
+movement, or lip-sync. Include readable subtitles that match the narrator's
+words exactly and are synchronized to the voiceover. Add soft instrumental
+background music suited to the scene's mood; keep it gentle beneath the narrator,
+with no lyrics or abrupt changes between clips. Do not add a separate title,
+duration, opening hook, ending, Sources Used, Claims Requiring Verification,
+notes, or commentary.
+Make every generated clip 8 seconds or shorter. Choose one visual style for the
+whole video, either 3D animation or 2D cartoon, and state it in every scene
+prompt. Create a concise character continuity description and repeat it
+verbatim in every scene prompt; keep appearance, clothing, and movement
+consistent between clips unless the story explicitly requires a change. Keep
+the narrator voice consistent between clips. Make each scene prompt
+self-contained because clips may be generated separately.
+Use the approved idea and research to keep the narration accurate, but do not
+print research sources or verification notes in the output. Do not direct
+live-action or photorealistic footage. Subtitles are the only permitted
+on-screen text; do not request logos or other rendered text.
 """
 
     def _normalize_idea(self, idea: dict[str, Any]) -> dict[str, Any]:
